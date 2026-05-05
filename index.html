@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Course Breakdown</title>
+    <style>
+        :root {
+            --primary-bg: #1e1e2e;
+            --sidebar-bg: #181825;
+            --text-main: #cdd6f4;
+            --text-muted: #a6adc8;
+            --accent: #89b4fa;
+            --code-bg: #11111b;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            padding: 20px 0;
+            overflow-y: auto;
+            border-right: 1px solid #313244;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: #313244;
+            color: var(--text-main);
+        }
+
+        .nav-btn.active {
+            background-color: #313244;
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .lesson-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .lesson-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--accent);
+            border-bottom: 2px solid #313244;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #f5c2e7;
+            margin-top: 30px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #a6e3a1;
+        }
+
+        .citation {
+            font-size: 0.85em;
+            color: #f9e2af;
+            background: rgba(249, 226, 175, 0.1);
+            padding: 2px 5px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>C Programming</h2>
+        <button class="nav-btn active" onclick="showLesson(1)">1. Introduction</button>
+        <button class="nav-btn" onclick="showLesson(2)">2. Variables & Data Types</button>
+        <button class="nav-btn" onclick="showLesson(3)">3. Input & Output</button>
+        <button class="nav-btn" onclick="showLesson(4)">4. Operators & Expressions</button>
+        <button class="nav-btn" onclick="showLesson(5)">5. Control Structures</button>
+        <button class="nav-btn" onclick="showLesson(6)">6. Loops</button>
+        <button class="nav-btn" onclick="showLesson(7)">7. Arrays & Strings</button>
+        <button class="nav-btn" onclick="showLesson(8)">8. Math Library</button>
+        <button class="nav-btn" onclick="showLesson(9)">9. Functions (Core)</button>
+        <button class="nav-btn" onclick="showLesson(10)">10. Pointers</button>
+        <button class="nav-btn" onclick="showLesson(11)">11. Program Entry Point</button>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="lesson1" class="lesson-section active">
+            <h1>Part 1: Introduction to Programming with C</h1>
+            <h3>What is Programming?</h3>
+            <ul>
+                [span_0](start_span)<li>Programming is simply giving instructions to a computer to perform tasks <span class="citation">[span_0](end_span)</span>.</li>
+                [span_1](start_span)<li>Examples of tasks include calculating grades, controlling robots, and building operating systems <span class="citation">[span_1](end_span)</span>.</li>
+            </ul>
+            
+            <h3>History & Features</h3>
+            <ul>
+                [span_2](start_span)<li>C was created in 1972 by Dennis Ritchie at Bell Labs <span class="citation">[span_2](end_span)</span>.</li>
+                [span_3](start_span)<li>It was created to build the Unix operating system <span class="citation">[span_3](end_span)</span>.</li>
+                [span_4](start_span)<li>Key features include being a Procedural Language <span class="citation">[span_4](end_span)[span_5](start_span)</span>, Efficient and Fast <span class="citation">[span_5](end_span)[span_6](start_span)</span>, and Portable <span class="citation">[span_6](end_span)</span>.</li>
+            </ul>
+
+            <h3>Structure & Compilation</h3>
+            <ul>
+                [span_7](start_span)<li>A general C structure includes a preprocessor directive, the <code>main</code> function, program statements, and a return statement <span class="citation">[span_7](end_span)</span>.</li>
+                <li>The compilation process is 4 steps: Source Code &rarr; Preprocess &rarr; Compile &rarr; Link &rarr; [span_8](start_span)Execute <span class="citation">[span_8](end_span)</span>.</li>
+                [span_9](start_span)<li>Important Rules: Statements end with a semicolon (<code>;</code>) and C is case-sensitive <span class="citation">[span_9](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson2" class="lesson-section">
+            <h1>Part 2: Variables and Data Types</h1>
+            <h3>Variables</h3>
+            <ul>
+                [span_10](start_span)<li>A variable is a named location in memory used to store data <span class="citation">[span_10](end_span)</span>.</li>
+                [span_11](start_span)<li>Naming rules (identifiers) allow letters, digits, and underscores, but cannot start with a digit or contain spaces <span class="citation">[span_11](end_span)</span>.</li>
+                [span_12](start_span)<li>The <code>=</code> symbol means storing the value on the right into the variable on the left <span class="citation">[span_12](end_span)</span>.</li>
+            </ul>
+
+            <h3>Data Types & Constants</h3>
+            <ul>
+                [span_13](start_span)<li>Main types are <code>int</code>, <code>float</code>, <code>double</code>, and <code>char</code> <span class="citation">[span_13](end_span)</span>.</li>
+                [span_14](start_span)<li><code>char</code> stores ONE character only <span class="citation">[span_14](end_span)</span>.</li>
+                [span_15](start_span)<li>The <code>const</code> keyword is used when values must NEVER change <span class="citation">[span_15](end_span)</span>.</li>
+                [span_16](start_span)<li>Boolean types utilize <code>_Bool</code> (where 0 is false and any nonzero is true) or <code>stdbool.h</code> <span class="citation">[span_16](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson3" class="lesson-section">
+            <h1>Part 3: Input and Output</h1>
+            <h3>Output Formatting</h3>
+            <ul>
+                [span_17](start_span)<li>The <code>printf()</code> function is used to display text and values on the screen <span class="citation">[span_17](end_span)</span>.</li>
+                [span_18](start_span)<li>Format specifiers tell printf what type of data to print: <code>%d</code> for int, <code>%f</code> for float/double, <code>%c</code> for char, and <code>%s</code> for string <span class="citation">[span_18](end_span)</span>.</li>
+            </ul>
+
+            <h3>Reading Input</h3>
+            <ul>
+                [span_19](start_span)<li>The <code>scanf()</code> function reads data from the keyboard <span class="citation">[span_19](end_span)</span>.</li>
+                [span_20](start_span)<li>It requires the memory address of the variable, which is why the <code>&</code> operator is used <span class="citation">[span_20](end_span)</span>.</li>
+                [span_21](start_span)[span_22](start_span)<li>The <code>getchar()</code> function reads ONE character and handles spaces, unlike simple scanf character inputs <span class="citation">[span_21](end_span)[span_22](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson4" class="lesson-section">
+            <h1>Part 4: Operators and Expressions</h1>
+            <h3>Mathematical Operations</h3>
+            <ul>
+                [span_23](start_span)<li>Basic operators include <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>%</code> (modulus) <span class="citation">[span_23](end_span)</span>.</li>
+                [span_24](start_span)<li>Arithmetic ordering follows math rules, processing <code>*</code> and <code>/</code> first <span class="citation">[span_24](end_span)</span>.</li>
+            </ul>
+
+            <h3>Increment and Decrement</h3>
+            <ul>
+                [span_25](start_span)<li>Post-increment (<code>i++</code>) uses the value then increases it <span class="citation">[span_25](end_span)</span>.</li>
+                [span_26](start_span)<li>Pre-increment (<code>++i</code>) increases the value then uses it <span class="citation">[span_26](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson5" class="lesson-section">
+            <h1>Part 5: Control Structures</h1>
+            <h3>Decision Making</h3>
+            <ul>
+                [span_27](start_span)<li>The <code>if</code> statement is used for decision making, with variations like <code>if-else</code> and <code>if-else if</code> ladders <span class="citation">[span_27](end_span)</span>.</li>
+            </ul>
+
+            <h3>Switch Statement</h3>
+            <ul>
+                [span_28](start_span)<li>Used when comparing one variable to many values <span class="citation">[span_28](end_span)</span>.</li>
+                [span_29](start_span)<li>If the <code>break</code> statement is missing, execution falls through to the next case <span class="citation">[span_29](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson6" class="lesson-section">
+            <h1>Part 6: Loops</h1>
+            <h3>Loop Structures</h3>
+            <ul>
+                [span_30](start_span)<li>Loops repeat actions <span class="citation">[span_30](end_span)</span>.</li>
+                [span_31](start_span)[span_32](start_span)<li>The <code>while</code> loop is best when the number of iterations is unknown <span class="citation">[span_31](end_span)[span_32](end_span)</span>.</li>
+                [span_33](start_span)[span_34](start_span)<li>The <code>do-while</code> loop runs at least once <span class="citation">[span_33](end_span)[span_34](end_span)</span>.</li>
+                [span_35](start_span)<li>The <code>for</code> loop is best when the fixed count of iterations is known <span class="citation">[span_35](end_span)</span>.</li>
+            </ul>
+
+            <h3>Control Flow</h3>
+            <ul>
+                [span_36](start_span)<li><code>break</code> exits the loop immediately <span class="citation">[span_36](end_span)</span>.</li>
+                [span_37](start_span)<li><code>continue</code> skips the current iteration <span class="citation">[span_37](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson7" class="lesson-section">
+            <h1>Part 7: Arrays and Strings</h1>
+            <h3>Arrays</h3>
+            <ul>
+                [span_38](start_span)<li>Arrays store multiple values of the same type in contiguous memory <span class="citation">[span_38](end_span)</span>.</li>
+                [span_39](start_span)<li>The index starts at 0 <span class="citation">[span_39](end_span)</span>.</li>
+                [span_40](start_span)<li>Arrays cannot be assigned directly (e.g., <code>a = b;</code> is invalid) and must be copied manually <span class="citation">[span_40](end_span)</span>.</li>
+                [span_41](start_span)<li>Two-dimensional arrays are used for tables or matrices <span class="citation">[span_41](end_span)</span>.</li>
+            </ul>
+
+            <h3>Strings</h3>
+            <ul>
+                [span_42](start_span)<li>A string in C is a character array ending with a null terminator <code>'\0'</code> <span class="citation">[span_42](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson8" class="lesson-section">
+            <h1>Part 8: Mathematical Library</h1>
+            <h3>Functions</h3>
+            <ul>
+                [span_43](start_span)<li>C provides <code>&lt;math.h&gt;</code> for common mathematical operations <span class="citation">[span_43](end_span)</span>.</li>
+                [span_44](start_span)<li>Common functions include <code>sqrt(x)</code>, <code>pow(x, y)</code>, <code>sin(x)</code>, <code>cos(x)</code>, <code>abs(x)</code>, and <code>fabs(x)</code> <span class="citation">[span_44](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson9" class="lesson-section">
+            <h1>Part 9: Functions</h1>
+            <h3>Core Function Mechanics</h3>
+            <ul>
+                [span_45](start_span)<li>Functions allow for reusable code <span class="citation">[span_45](end_span)</span>.</li>
+                [span_46](start_span)<li>A Function Declaration (Prototype) tells the compiler a function exists <span class="citation">[span_46](end_span)</span>.</li>
+                [span_47](start_span)<li>In Pass-by-value, C copies the value into the function, meaning the original variable remains unchanged <span class="citation">[span_47](end_span)</span>.</li>
+            </ul>
+
+            <h3>Recursion</h3>
+            <ul>
+                [span_48](start_span)<li>Recursion is a concept where a function calls itself <span class="citation">[span_48](end_span)</span>.</li>
+                [span_49](start_span)<li>A Base Case is mandatory to stop the recursion and prevent an infinite loop <span class="citation">[span_49](end_span)</span>.</li>
+                [span_50](start_span)<li>The Recursive Case is where the function calls itself with a smaller problem <span class="citation">[span_50](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson10" class="lesson-section">
+            <h1>Part 10: Pointers (Core of C)</h1>
+            <h3>Pointer Basics</h3>
+            <ul>
+                [span_51](start_span)<li>A pointer stores the memory address of another variable <span class="citation">[span_51](end_span)</span>.</li>
+                [span_52](start_span)<li>The <code>&</code> operator is the Address-of operator, used to get variable addresses <span class="citation">[span_52](end_span)</span>.</li>
+                [span_53](start_span)<li>The <code>*</code> operator is used for dereferencing, to access the value through the pointer <span class="citation">[span_53](end_span)</span>.</li>
+            </ul>
+
+            <h3>Arrays and Pointers</h3>
+            <ul>
+                [span_54](start_span)[span_55](start_span)<li>Arrays and pointers have a close relationship; you can pass arrays to functions using pointers <span class="citation">[span_54](end_span)[span_55](end_span)</span>.</li>
+            </ul>
+        </div>
+
+        <div id="lesson11" class="lesson-section">
+            <h1>Part 11: Program Entry Point</h1>
+            <h3>The main() Function</h3>
+            <ul>
+                [span_56](start_span)<li>Every C program starts execution from the <code>main()</code> function <span class="citation">[span_56](end_span)</span>.</li>
+                [span_57](start_span)<li>Advanced topics include handling command-line arguments using <code>int argc</code> and <code>char *argv[]</code> <span class="citation">[span_57](end_span)</span>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showLesson(lessonId) {
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Hide all lessons
+            const sections = document.querySelectorAll('.lesson-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Set active class on clicked button (offset by 1 due to NodeList 0-index)
+            buttons[lessonId - 1].classList.add('active');
+
+            // Show selected lesson
+            document.getElementById('lesson' + lessonId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
